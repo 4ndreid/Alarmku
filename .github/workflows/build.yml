@@ -12,6 +12,7 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "8.7"}
+      - run: find . -name desktop.ini -delete
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
